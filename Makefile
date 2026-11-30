@@ -8,21 +8,16 @@
 # statically-linked rust from C.
 
 
-RUSTFLAGS = --crate-type=staticlib --emit=obj -C lto=fat \
+RUSTFLAGS = --crate-type=staticlib --emit=obj \
   -C overflow-checks=true -C panic=abort --edition=2024
 
 # Optimized
 #RUSTC = rustc -C opt-level=3
-#CC = clang -O3
+#CC = gcc -O3
 
 # Debug
-#
-# NOTE: This is extremely fragile and sus. Requires lto=fat from above to
-# link. Requires opt-level=1 to link and get a reasonable-sized text
-# section.
-#
-RUSTC = rustc -g -C opt-level=1
-CC = clang -g
+RUSTC = rustc -g
+CC = gcc -g
 
 OBJS = cy.o rusty.o
 
